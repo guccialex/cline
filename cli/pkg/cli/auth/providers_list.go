@@ -248,6 +248,8 @@ func mapProviderStringToEnum(providerStr string) (cline.ApiProvider, bool) {
 		return cline.ApiProvider_HICAP, true
 	case "nousResearch":
 		return cline.ApiProvider_NOUSRESEARCH, true
+	case "vercel-ai-gateway":
+		return cline.ApiProvider_VERCEL_AI_GATEWAY, true
 	default:
 		return cline.ApiProvider_ANTHROPIC, false // Return 0 value with false
 	}
@@ -283,6 +285,8 @@ func GetProviderIDForEnum(provider cline.ApiProvider) string {
 		return "hicap"
 	case cline.ApiProvider_NOUSRESEARCH:
 		return "nousResearch"
+	case cline.ApiProvider_VERCEL_AI_GATEWAY:
+		return "vercel-ai-gateway"
 	default:
 		return ""
 	}
@@ -368,6 +372,8 @@ func GetProviderDisplayName(provider cline.ApiProvider) string {
 		return "Hicap"
 	case cline.ApiProvider_NOUSRESEARCH:
 		return "NousResearch"
+	case cline.ApiProvider_VERCEL_AI_GATEWAY:
+		return "Vercel AI Gateway"
 	default:
 		return "Unknown"
 	}
